@@ -58,10 +58,24 @@ const playlistVideos = [
   'MC_RbRteCLA'
 ];
 let mainPlayer;
+let playerReady = false;
+let playerInitializing = false;
+let playerError = null;
 let playlistScrollPositions = [];
 let selectedVideoIndex = 0;
-let autoplayOnThumbnailClick = false;
 let hasSelectedOtherVideo = false;
+let preservedAudioState = null;
+
+const getVisiblePlaylistVideos = () => {
+  const visiblePlaylist = hasSelectedOtherVideo
+    ? [...playlistVideos.slice(1), playlistVideos[0]]
+    : playlistVideos.slice(1);
+
+  return visiblePlaylist.map((videoId) => ({
+    videoId,
+    videoIndex: playlistVideos.indexOf(videoId)
+  }));
+};
 
 const getPlaylistScrollPositions = () => {
   if (!playlistThumbnailViewport || !playlistThumbnails) return [];
@@ -121,7 +135,7 @@ if (playlistThumbnailViewport) {
 }
 
 const updateSelectedThumbnail = () => {
-  if (!mainPlayer || !playlistThumbnails) return;
+  if (!playlistThumbnails) return;
   playlistThumbnails.querySelectorAll('.playlist-thumbnail').forEach((thumbnail) => {
     const selected = Number(thumbnail.dataset.videoIndex) === selectedVideoIndex;
     thumbnail.classList.toggle('is-selected', selected);
@@ -130,14 +144,8 @@ const updateSelectedThumbnail = () => {
 };
 
 const renderPlaylistThumbnails = () => {
-  if (!mainPlayer || !playlistThumbnails) return;
-  const visiblePlaylist = hasSelectedOtherVideo
-    ? [...playlistVideos.slice(1), playlistVideos[0]]
-    : playlistVideos.slice(1);
-  const visibleVideos = visiblePlaylist.map((videoId) => ({
-    videoId,
-    videoIndex: playlistVideos.indexOf(videoId)
-  }));
+  if (!playlistThumbnails) return;
+  const visibleVideos = getVisiblePlaylistVideos();
 
   playlistThumbnails.replaceChildren(...visibleVideos.map(({ videoId, videoIndex }, index) => {
     const thumbnail = document.createElement('button');
@@ -147,10 +155,7 @@ const renderPlaylistThumbnails = () => {
     thumbnail.setAttribute('role', 'listitem');
     thumbnail.setAttribute('aria-label', 'Play playlist video');
     thumbnail.addEventListener('click', () => {
-      if (videoIndex !== 0) hasSelectedOtherVideo = true;
-      selectedVideoIndex = videoIndex;
-      mainPlayer.loadVideoById(videoId);
-      renderPlaylistThumbnails();
+      selectVideo(videoIndex);
     });
 
     const image = document.createElement('img');
@@ -165,7 +170,47 @@ const renderPlaylistThumbnails = () => {
   updatePlaylistScrollControls();
 };
 
+const rememberAudioState = () => {
+  if (!mainPlayer || typeof mainPlayer.getVolume !== 'function') return null;
+  return {
+    volume: mainPlayer.getVolume(),
+    muted: typeof mainPlayer.isMuted === 'function' && mainPlayer.isMuted()
+  };
+};
+
+const restoreAudioState = () => {
+  if (!mainPlayer || !preservedAudioState) return;
+  mainPlayer.setVolume(preservedAudioState.volume);
+  if (preservedAudioState.muted) {
+    mainPlayer.mute();
+  } else {
+    mainPlayer.unMute();
+  }
+};
+
+const selectVideo = (videoIndex) => {
+  if (!playerReady || !mainPlayer || !playlistVideos[videoIndex]) return false;
+
+  const orderChanges = videoIndex !== 0 && !hasSelectedOtherVideo;
+  if (videoIndex !== 0) hasSelectedOtherVideo = true;
+  selectedVideoIndex = videoIndex;
+  preservedAudioState = rememberAudioState();
+  playerError = null;
+  mainVideoElement?.removeAttribute('data-player-error');
+
+  mainPlayer.loadVideoById(playlistVideos[videoIndex]);
+  if (orderChanges) {
+    renderPlaylistThumbnails();
+  } else {
+    updateSelectedThumbnail();
+  }
+  restoreAudioState();
+  return true;
+};
+
 const onYouTubeIframeAPIReady = () => {
+  if (mainPlayer || playerInitializing || !mainVideoElement) return;
+  playerInitializing = true;
   mainPlayer = new YT.Player(mainVideoElement, {
     host: 'https://www.youtube-nocookie.com',
     videoId: initialVideoId,
@@ -178,28 +223,23 @@ const onYouTubeIframeAPIReady = () => {
     },
     events: {
       onReady: (event) => {
-        event.target.setVolume(100);
+        playerReady = true;
+        playerInitializing = false;
+        playerError = null;
+        preservedAudioState = rememberAudioState();
         renderPlaylistThumbnails();
       },
       onStateChange: (event) => {
-        switch (event.data) {
-          case YT.PlayerState.PLAYING:
-            autoplayOnThumbnailClick = true;
-            break;
-          case YT.PlayerState.PAUSED:
-            autoplayOnThumbnailClick = false;
-            break;
-          case YT.PlayerState.CUED:
-          case YT.PlayerState.ENDED:
-            // Keep the current thumbnail autoplay mode for previews and natural endings.
-            break;
-          default:
-            break;
-        }
+        if (event.data === YT.PlayerState.PLAYING) restoreAudioState();
         updateSelectedThumbnail();
       },
+      onError: (event) => {
+        playerError = event.data;
+        if (mainVideoElement) mainVideoElement.dataset.playerError = String(event.data);
+      },
       onAutoplayBlocked: () => {
-        // Keep the native controls available if the browser blocks autoplay.
+        playerError = 'autoplay-blocked';
+        if (mainVideoElement) mainVideoElement.dataset.playerError = playerError;
       }
     }
   });
@@ -208,9 +248,11 @@ const onYouTubeIframeAPIReady = () => {
 
 if (mainVideoElement) {
   window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
-  const youtubeApi = document.createElement('script');
-  youtubeApi.src = 'https://www.youtube.com/iframe_api';
-  document.head.append(youtubeApi);
+  if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+    const youtubeApi = document.createElement('script');
+    youtubeApi.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(youtubeApi);
+  }
 }
 
 document.querySelectorAll('.video-placeholder').forEach((button) => {
