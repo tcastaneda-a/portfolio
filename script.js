@@ -61,6 +61,7 @@ let mainPlayer;
 let playlistScrollPositions = [];
 let selectedVideoIndex = 0;
 let autoplayOnThumbnailClick = false;
+let hasSelectedOtherVideo = false;
 
 const getPlaylistScrollPositions = () => {
   if (!playlistThumbnailViewport || !playlistThumbnails) return [];
@@ -121,8 +122,8 @@ if (playlistThumbnailViewport) {
 
 const updateSelectedThumbnail = () => {
   if (!mainPlayer || !playlistThumbnails) return;
-  playlistThumbnails.querySelectorAll('.playlist-thumbnail').forEach((thumbnail, index) => {
-    const selected = index === selectedVideoIndex;
+  playlistThumbnails.querySelectorAll('.playlist-thumbnail').forEach((thumbnail) => {
+    const selected = Number(thumbnail.dataset.videoIndex) === selectedVideoIndex;
     thumbnail.classList.toggle('is-selected', selected);
     thumbnail.setAttribute('aria-current', selected ? 'true' : 'false');
   });
@@ -130,20 +131,26 @@ const updateSelectedThumbnail = () => {
 
 const renderPlaylistThumbnails = () => {
   if (!mainPlayer || !playlistThumbnails) return;
-  playlistThumbnails.replaceChildren(...playlistVideos.map((videoId, index) => {
+  const visiblePlaylist = hasSelectedOtherVideo
+    ? [...playlistVideos.slice(1), playlistVideos[0]]
+    : playlistVideos.slice(1);
+  const visibleVideos = visiblePlaylist.map((videoId) => ({
+    videoId,
+    videoIndex: playlistVideos.indexOf(videoId)
+  }));
+
+  playlistThumbnails.replaceChildren(...visibleVideos.map(({ videoId, videoIndex }, index) => {
     const thumbnail = document.createElement('button');
     thumbnail.type = 'button';
     thumbnail.className = 'playlist-thumbnail';
+    thumbnail.dataset.videoIndex = String(videoIndex);
     thumbnail.setAttribute('role', 'listitem');
     thumbnail.setAttribute('aria-label', 'Play playlist video');
     thumbnail.addEventListener('click', () => {
-      selectedVideoIndex = index;
-      if (autoplayOnThumbnailClick) {
-        mainPlayer.loadVideoById(videoId);
-      } else {
-        mainPlayer.cueVideoById(videoId);
-      }
-      updateSelectedThumbnail();
+      if (videoIndex !== 0) hasSelectedOtherVideo = true;
+      selectedVideoIndex = videoIndex;
+      mainPlayer.cueVideoById(videoId);
+      renderPlaylistThumbnails();
     });
 
     const image = document.createElement('img');
