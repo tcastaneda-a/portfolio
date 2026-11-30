@@ -149,11 +149,7 @@ const renderPlaylistThumbnails = () => {
     thumbnail.addEventListener('click', () => {
       if (videoIndex !== 0) hasSelectedOtherVideo = true;
       selectedVideoIndex = videoIndex;
-      if (mobileAccordionQuery.matches) {
-        mainPlayer.loadVideoById(videoId);
-      } else {
-        mainPlayer.cueVideoById(videoId);
-      }
+      mainPlayer.loadVideoById(videoId);
       renderPlaylistThumbnails();
     });
 
