@@ -52,9 +52,11 @@
     <section class="work" id="work">
       <h2>Selected work</h2>
       <div class="work-list">
-        <div class="work-row music-row">
-          <span>MUSIC FOR STAGE</span>
-          <div class="work-details theatre-film-details">
+        <div class="work-row music-row mobile-accordion-item">
+          <button class="work-category-toggle mobile-accordion-toggle" id="music-for-stage-label" type="button" aria-expanded="false" aria-controls="music-for-stage-panel">
+            <span>MUSIC FOR STAGE</span><span class="work-category-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="work-details theatre-film-details work-category-panel" id="music-for-stage-panel" role="region" aria-labelledby="music-for-stage-label">
             <article class="theatre-project">
               <div>
                 <span class="theatre-project-title"><em>I Will Never Die</em></span>
@@ -80,9 +82,11 @@
             </article>
           </div>
         </div>
-        <div class="work-row theatre-film-row">
-          <span>THEATRE &amp; FILM</span>
-          <div class="work-details theatre-film-details">
+        <div class="work-row theatre-film-row mobile-accordion-item">
+          <button class="work-category-toggle mobile-accordion-toggle" id="theatre-film-label" type="button" aria-expanded="false" aria-controls="theatre-film-panel">
+            <span>THEATRE &amp; FILM</span><span class="work-category-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="work-details theatre-film-details work-category-panel" id="theatre-film-panel" role="region" aria-labelledby="theatre-film-label">
             <article class="theatre-project">
               <div>
                 <span class="theatre-project-title"><em>Die Zauberflöte</em></span>
@@ -113,9 +117,11 @@
             </article>
           </div>
         </div>
-        <div class="work-row projects-row">
-          <span>PROJECTS</span>
-          <div class="work-details theatre-film-details">
+        <div class="work-row projects-row mobile-accordion-item">
+          <button class="work-category-toggle mobile-accordion-toggle" id="projects-label" type="button" aria-expanded="false" aria-controls="projects-panel">
+            <span>PROJECTS</span><span class="work-category-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="work-details theatre-film-details work-category-panel" id="projects-panel" role="region" aria-labelledby="projects-label">
             <article class="theatre-project">
               <div>
                 <span class="theatre-project-title">Das reflektierte Klavier</span>
@@ -168,34 +174,38 @@
     <section class="references" id="references" aria-labelledby="references-title">
       <h2 id="references-title">Selected references</h2>
       <div class="references-grid">
-        <div>
-          <h3>Selected venues &amp; festivals</h3>
-          <ul>
+        <div class="references-accordion-item mobile-accordion-item">
+          <button class="references-accordion-toggle mobile-accordion-toggle" id="venues-title" type="button" aria-expanded="false" aria-controls="venues-panel">VENUES AND FESTIVALS<span class="work-category-chevron" aria-hidden="true">⌄</span></button>
+          <div class="references-accordion-panel mobile-accordion-panel" id="venues-panel" role="region" aria-labelledby="venues-title">
+            <ul>
             <li>Wiener Konzerthaus, Vienna</li>
             <li>Wiener Musikverein, Vienna</li>
             <li>Salzburger Festspiele, Salzburg</li>
             <li>Porgy &amp; Bess, Vienna</li>
-            <li>Int. Jazzfestival Cairo (Egypt)</li>
-            <li>Carinthischer Sommer, Austria</li>
-            <li>International Jazzfestival Saalfelden, Austria</li>
+            <li>Int. Jazzfestival Cairo, EGY</li>
+            <li>Carinthischer Sommer, AUT</li>
+            <li>International Jazzfestival Saalfelden, AUT</li>
             <li>Nottingham Festival, UK</li>
-            <li>Worldmusic Festival, Hamilton, Canada</li>
-            <li>Jewish Festival, Warsaw</li>
+            <li>Worldmusic Festival, Hamilton, CAN</li>
+            <li>Jewish Festival, Warsaw, POL</li>
             <li>Studio 6, Radio Belgrade</li>
-            <li>Les nuits des nacres, Tulle, France</li>
-            <li>Treibhaus, Innsbruck, Austria</li>
-          </ul>
+            <li>Les nuits des nacres, Tulle, FRA</li>
+            <li>Treibhaus, Innsbruck, AUT</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Awards &amp; recognition</h3>
-          <ul>
-            <li>Two nominations — German Record Critics’ Award, Quarterly Critic’s Choice 3/2014 <span>(Messei / Donauwellenreiter; Folk &amp; Folklore and World Music)</span></li>
+        <div class="references-accordion-item mobile-accordion-item">
+          <button class="references-accordion-toggle mobile-accordion-toggle" id="awards-title" type="button" aria-expanded="false" aria-controls="awards-panel">AWARDS &amp; RECOGNITION<span class="work-category-chevron" aria-hidden="true">⌄</span></button>
+          <div class="references-accordion-panel mobile-accordion-panel" id="awards-panel" role="region" aria-labelledby="awards-title">
+            <ul>
+            <li>Two nominations — German Record Critics’ Award, 2014 <span>(Messei / Donauwellenreiter; Folk &amp; Folklore and World Music)</span></li>
             <li>Newcomer of the Month — Jazzzeitung, 2014 <span>(Donauwellenreiter)</span></li>
             <li>Falter annual best-of list, 2017 <span>(Donauwellenreiter play Gianmaria Testa)</span></li>
             <li>Cultural Award of the City of Ravensburg, 2018 <span>(Donauwellenreiter / Delta)</span></li>
             <li>#1 iTunes Jazz Charts, April 2020 <span>(Delta / Donauwellenreiter)</span></li>
-          </ul>
-          <p class="programme">The New Austrian Sound of Music, 2014/15<br><span>Selected artist programme</span></p>
+            </ul>
+            <p class="programme">The New Austrian Sound of Music, 2014/15<br><span>Selected artist programme</span></p>
+          </div>
         </div>
       </div>
     </section>

@@ -13,6 +13,29 @@ window.addEventListener('load', resetScrollPosition);
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const mobileAccordionQuery = window.matchMedia('(max-width: 650px)');
+const mobileAccordionToggles = [...document.querySelectorAll('.mobile-accordion-toggle')];
+
+const setMobileAccordionState = () => {
+  if (!mobileAccordionQuery.matches) {
+    document.querySelectorAll('.mobile-accordion-item').forEach((item) => item.classList.remove('is-open'));
+    mobileAccordionToggles.forEach((toggle) => toggle.setAttribute('aria-expanded', 'false'));
+  }
+};
+
+mobileAccordionToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    if (!mobileAccordionQuery.matches) return;
+    const item = toggle.closest('.mobile-accordion-item');
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    item?.classList.toggle('is-open', !expanded);
+  });
+});
+
+mobileAccordionQuery.addEventListener('change', setMobileAccordionState);
+setMobileAccordionState();
+
 const mainVideoElement = document.getElementById('main-video-player');
 const playlistThumbnailViewport = document.getElementById('playlist-thumbnails-viewport');
 const playlistThumbnails = document.getElementById('playlist-thumbnails-list');
