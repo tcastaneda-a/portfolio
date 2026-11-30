@@ -20,18 +20,10 @@
     <div class="header-links">
       <div class="social-links" aria-label="Social media">
         <a href="https://www.instagram.com/thomas__castaneda/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg class="social-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-            <circle cx="12" cy="12" r="4"></circle>
-            <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
-          </svg>
+          <img class="social-icon" src="assets/instagram.svg" alt="" title="Instagram">
         </a>
-        <a href="https://www.facebook.com/share/1A1NjAuutL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
-        <a href="https://www.youtube.com/@thomas_castaneda" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-          <svg class="social-icon youtube-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect>
-            <path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"></path>
-          </svg>
+        <a href="https://www.facebook.com/share/1A1NjAuutL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img class="social-icon" src="assets/facebook.svg" alt="" title="Facebook">
         </a>
       </div>
     </div>
@@ -60,32 +52,91 @@
     <section class="work" id="work">
       <h2>Selected work</h2>
       <div class="work-list">
-        <div class="work-row">
-          <span><em>I Will Never Die</em></span>
-          <span class="work-details">
-            Solo album · a.k.a. Vélvez · col legno · 2022
-            <!-- Replace each PASTE_..._HERE value with the album's real URL. -->
-            <small class="streaming-links"><svg class="audio-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6v4h3l4 3V3L5 6H2z"></path><path d="M11 6.2a3 3 0 0 1 0 3.6"></path></svg>
-              <span class="streaming-link" data-url="https://open.spotify.com/album/0kf7p2pj3dYbKxQTlmtA3h">Spotify</span> ·
-              <span class="streaming-link" data-url="https://music.apple.com/us/album/i-will-never-die/1615791599">Apple Music</span> ·
-              <span class="streaming-link" data-url="https://music.youtube.com/browse/MPREb_s4MVzundbfX">YouTube Music</span> ·
-              <span class="streaming-link" data-url="https://vlvez.bandcamp.com/album/i-will-never-die?label=3779965848&amp;tab=merch">Bandcamp</span>
-            </small>
-          </span>
+        <div class="work-row music-row">
+          <span>MUSIC FOR STAGE</span>
+          <div class="work-details theatre-film-details">
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title"><em>I Will Never Die</em></span>
+                <span class="theatre-project-meta">Piano solo album · a.k.a. Vélvez · col legno · 2022</span>
+                <small class="streaming-links" aria-label="Listen to I Will Never Die">
+                  <a href="https://open.spotify.com/album/0kf7p2pj3dYbKxQTlmtA3h" target="_blank" rel="noopener noreferrer" aria-label="Listen to I Will Never Die on Spotify" title="Spotify"><img class="streaming-logo" src="assets/spotify.svg" alt=""></a>
+                  <a href="https://music.apple.com/us/album/i-will-never-die/1615791599" target="_blank" rel="noopener noreferrer" aria-label="Listen to I Will Never Die on Apple Music" title="Apple Music"><img class="streaming-logo" src="assets/apple-music.svg" alt=""></a>
+                  <a href="https://music.youtube.com/browse/MPREb_s4MVzundbfX" target="_blank" rel="noopener noreferrer" aria-label="Listen to I Will Never Die on YouTube Music" title="YouTube Music"><img class="streaming-logo" src="assets/youtube-music.svg" alt=""></a>
+                  <a href="https://vlvez.bandcamp.com/album/i-will-never-die?label=3779965848&amp;tab=merch" target="_blank" rel="noopener noreferrer" aria-label="Listen to I Will Never Die on Bandcamp" title="Bandcamp"><img class="streaming-logo streaming-logo-bandcamp" src="assets/bandcamp.svg" alt=""></a>
+                </small>
+              </div>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title">Donauwellenreiter</span>
+                <span class="theatre-project-meta">Ensemble blending contemporary music, folk, jazz and world music, with six albums and international performances.</span>
+                <small class="streaming-links" aria-label="Listen to Donauwellenreiter">
+                  <a href="https://open.spotify.com/artist/2P6MIlkFdX0Kh0b2Clp7xG" target="_blank" rel="noopener noreferrer" aria-label="Listen to Donauwellenreiter on Spotify" title="Spotify"><img class="streaming-logo" src="assets/spotify.svg" alt=""></a>
+                  <a href="https://music.apple.com/us/album/delta/1503269849" target="_blank" rel="noopener noreferrer" aria-label="Listen to Donauwellenreiter on Apple Music" title="Apple Music"><img class="streaming-logo" src="assets/apple-music.svg" alt=""></a>
+                  <a href="https://music.youtube.com/browse/MPREb_rW6gdsQK0rd" target="_blank" rel="noopener noreferrer" aria-label="Listen to Donauwellenreiter on YouTube Music" title="YouTube Music"><img class="streaming-logo" src="assets/youtube-music.svg" alt=""></a>
+                </small>
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="work-row">
-          <span>Donauwellenreiter</span>
-          <span class="work-details">
-            Ensemble · Co-founder · Piano · Composition
-            <!-- Replace each PASTE_..._HERE value with the album's real URL. -->
-            <small class="streaming-links"><svg class="audio-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6v4h3l4 3V3L5 6H2z"></path><path d="M11 6.2a3 3 0 0 1 0 3.6"></path></svg>
-              <span class="streaming-link" data-url="https://open.spotify.com/artist/2P6MIlkFdX0Kh0b2Clp7xG">Spotify</span> ·
-              <span class="streaming-link" data-url="https://music.apple.com/us/album/delta/1503269849">Apple Music</span> ·
-              <span class="streaming-link" data-url="https://music.youtube.com/browse/MPREb_rW6gdsQK0rd">YouTube Music</span>
-            </small>
-          </span>
+        <div class="work-row theatre-film-row">
+          <span>THEATRE &amp; FILM</span>
+          <div class="work-details theatre-film-details">
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title"><em>Die Zauberflöte</em></span>
+                <span class="theatre-project-meta">Burgtheater, Vienna · 2023 · Musical Preparation</span>
+              </div>
+              <a class="theatre-project-link" href="https://www.burgtheater.at/produktionen/die-zauberfloete" target="_blank" rel="noopener noreferrer">View production ↗</a>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title">Red Bull Media House</span>
+                <span class="theatre-project-meta">Commissioned compositions for music libraries</span>
+              </div>
+              <a class="theatre-project-link" href="https://www.soundsofredbull.com/albums/matchless-beauty-xiv" target="_blank" rel="noopener noreferrer">View production ↗</a>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title"><em>Emily in Paris</em></span>
+                <span class="theatre-project-meta">NETFLIX · Music sync placement</span>
+              </div>
+              <a class="theatre-project-link" href="https://www.netflix.com/title/81037371" target="_blank" rel="noopener noreferrer">Visit series page ↗</a>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title"><em>Epigonia</em></span>
+                <span class="theatre-project-meta">Treibhaus, Innsbruck · 2014 · Co-composer and Pianist</span>
+              </div>
+              <a class="theatre-project-link" href="https://treibhaus.at/programm/2014/11/24/5477-epigonia-oper" target="_blank" rel="noopener noreferrer">View production ↗</a>
+            </article>
+          </div>
         </div>
-        <div class="work-row"><span>Theatre &amp; Film</span><span>Burgtheater, Vienna — <em>Die Zauberflöte</em> (2023) · Musical Preparation<br>Red Bull — Commissioned compositions for music libraries<br><em>Emily in Paris</em> — NETFLIX · Music sync placement</span></div>
+        <div class="work-row projects-row">
+          <span>PROJECTS</span>
+          <div class="work-details theatre-film-details">
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title">Das reflektierte Klavier</span>
+                <span class="theatre-project-meta">Interdisciplinary live format combining solo piano improvisation with philosophical reflection, developed with philosopher and author Konrad Paul Liessmann.</span>
+              </div>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title">Übers Leben</span>
+                <span class="theatre-project-meta">Performance format combining solo piano and literary texts, developed with actor and director Michael Rudigier.</span>
+              </div>
+            </article>
+            <article class="theatre-project">
+              <div>
+                <span class="theatre-project-title">De Schwågara</span>
+                <span class="theatre-project-meta">Duo with violinist and cabaret artist Aliosha Biz, blending jazz, folk, chamber music and Viennese musical traditions with original compositions.</span>
+              </div>
+              <a class="theatre-project-link" href="https://youtu.be/kSg1TNcCUac" target="_blank" rel="noopener noreferrer">Watch video ↗</a>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -153,7 +204,7 @@
       <h2>Contact</h2>
       <div class="contact-links">
         <a href="mailto:t.castaneda@me.com">t.castaneda@me.com</a>
-        <a href="tel:+46700735016">+46700735016</a>
+        <a href="tel:+46700735016">+46 70-073 50 16</a>
       </div>
     </footer>
   </main>

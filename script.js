@@ -19,11 +19,25 @@ const playlistThumbnails = document.getElementById('playlist-thumbnails-list');
 const playlistPagination = document.getElementById('playlist-pagination');
 const playlistStrip = document.querySelector('.playlist-strip');
 const playlistArrows = [...document.querySelectorAll('.playlist-arrow')];
-const playlistId = 'PLPtY4eZZucT21vH36-7AEHfVvuXVEZNHy';
 const initialVideoId = 'ZRBR51esUcw';
+const playlistVideos = [
+  'ZRBR51esUcw',
+  'ZWIdHRPZYQM',
+  '4DBuCgOX5nc',
+  'zw0GSbyZCPc',
+  'Hdf_Hz1M6Mk',
+  'b91l6G99gaA',
+  'rFUW_dCI1P4',
+  'kSg1TNcCUac',
+  '4gsTjRPHIok',
+  '0cR55tuobwQ',
+  'dqpXZ5K3Iq0',
+  'MC_RbRteCLA'
+];
 let mainPlayer;
-let playlistVideos = [];
 let playlistScrollPositions = [];
+let selectedVideoIndex = 0;
+let autoplayOnThumbnailClick = false;
 
 const getPlaylistScrollPositions = () => {
   if (!playlistThumbnailViewport || !playlistThumbnails) return [];
@@ -84,9 +98,8 @@ if (playlistThumbnailViewport) {
 
 const updateSelectedThumbnail = () => {
   if (!mainPlayer || !playlistThumbnails) return;
-  const selectedIndex = mainPlayer.getPlaylistIndex();
   playlistThumbnails.querySelectorAll('.playlist-thumbnail').forEach((thumbnail, index) => {
-    const selected = index === selectedIndex;
+    const selected = index === selectedVideoIndex;
     thumbnail.classList.toggle('is-selected', selected);
     thumbnail.setAttribute('aria-current', selected ? 'true' : 'false');
   });
@@ -94,13 +107,6 @@ const updateSelectedThumbnail = () => {
 
 const renderPlaylistThumbnails = () => {
   if (!mainPlayer || !playlistThumbnails) return;
-  const videos = mainPlayer.getPlaylist();
-  if (!videos?.length) {
-    window.setTimeout(renderPlaylistThumbnails, 250);
-    return;
-  }
-
-  playlistVideos = videos;
   playlistThumbnails.replaceChildren(...playlistVideos.map((videoId, index) => {
     const thumbnail = document.createElement('button');
     thumbnail.type = 'button';
@@ -108,12 +114,17 @@ const renderPlaylistThumbnails = () => {
     thumbnail.setAttribute('role', 'listitem');
     thumbnail.setAttribute('aria-label', 'Play playlist video');
     thumbnail.addEventListener('click', () => {
-      mainPlayer.playVideoAt(index);
+      selectedVideoIndex = index;
+      if (autoplayOnThumbnailClick) {
+        mainPlayer.loadVideoById(videoId);
+      } else {
+        mainPlayer.cueVideoById(videoId);
+      }
       updateSelectedThumbnail();
     });
 
     const image = document.createElement('img');
-    image.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
+    image.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
     image.alt = '';
     image.loading = index === 0 ? 'eager' : 'lazy';
     thumbnail.append(image);
@@ -129,26 +140,40 @@ const onYouTubeIframeAPIReady = () => {
     host: 'https://www.youtube-nocookie.com',
     videoId: initialVideoId,
     playerVars: {
-      autoplay: 1,
+      autoplay: 0,
+      cc_load_policy: 0,
       controls: 1,
-      index: 0,
-      list: playlistId,
-      mute: 1,
       playsinline: 1,
       rel: 0
     },
     events: {
       onReady: (event) => {
-        event.target.mute();
-        event.target.playVideo();
+        event.target.setVolume(100);
         renderPlaylistThumbnails();
       },
-      onStateChange: updateSelectedThumbnail,
+      onStateChange: (event) => {
+        switch (event.data) {
+          case YT.PlayerState.PLAYING:
+            autoplayOnThumbnailClick = true;
+            break;
+          case YT.PlayerState.PAUSED:
+            autoplayOnThumbnailClick = false;
+            break;
+          case YT.PlayerState.CUED:
+          case YT.PlayerState.ENDED:
+            // Keep the current thumbnail autoplay mode for previews and natural endings.
+            break;
+          default:
+            break;
+        }
+        updateSelectedThumbnail();
+      },
       onAutoplayBlocked: () => {
         // Keep the native controls available if the browser blocks autoplay.
       }
     }
   });
+
 };
 
 if (mainVideoElement) {
@@ -165,7 +190,7 @@ document.querySelectorAll('.video-placeholder').forEach((button) => {
     if (!frame || !videoId) return;
 
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&autoplay=1&mute=1&playsinline=1`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&autoplay=0&playsinline=1&cc_load_policy=0`;
     iframe.title = 'Thomas Castañeda video';
     iframe.loading = 'eager';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
