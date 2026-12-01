@@ -46,15 +46,14 @@ const initialVideoId = 'ZRBR51esUcw';
 const playlistVideos = [
   'ZRBR51esUcw',
   'ZWIdHRPZYQM',
-  '4DBuCgOX5nc',
   'zw0GSbyZCPc',
-  'Hdf_Hz1M6Mk',
+  'dqpXZ5K3Iq0',
+  '4DBuCgOX5nc',
   'b91l6G99gaA',
   'rFUW_dCI1P4',
+  'Hdf_Hz1M6Mk',
   'kSg1TNcCUac',
-  '4gsTjRPHIok',
   '0cR55tuobwQ',
-  'dqpXZ5K3Iq0',
   'MC_RbRteCLA'
 ];
 let mainPlayer;

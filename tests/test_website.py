@@ -46,7 +46,7 @@ class VideoRegressionTests(unittest.TestCase):
         match = re.search(r"const playlistVideos = \[(.*?)\];", SCRIPT, re.S)
         self.assertIsNotNone(match)
         ids = re.findall(r"'([A-Za-z0-9_-]{11})'", match.group(1))
-        self.assertEqual(len(ids), 12)
+        self.assertEqual(len(ids), 11)
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(ids[0], "ZRBR51esUcw")
 
